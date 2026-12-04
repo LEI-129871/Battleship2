@@ -3,18 +3,17 @@ package battleship;
 
 import javazoom.jl.player.Player;
 import java.io.InputStream;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.*;
 
 public class SoundPlayer {
 
     // Uma única thread reproduz os sons pela ordem recebida
-    private static final ExecutorService audioQueue =
-            Executors.newSingleThreadExecutor(r -> {
-                Thread thread = new Thread(r, "AudioPlayer");
-                thread.setDaemon(true);
-                return thread;
-            });
+    private static final ThreadPoolExecutor audioQueue =
+            new ThreadPoolExecutor(
+                    1, 1,
+                    0L, TimeUnit.MILLISECONDS,
+                    new LinkedBlockingQueue<>()
+            );
     public static final int SHOTS_PER_VOLLEY = 3;
 
     public static void playSound(String fileName) {
@@ -38,6 +37,10 @@ public class SoundPlayer {
                         + e.getMessage());
             }
         });
+    }
+
+    public static void clearQueue() {
+        audioQueue.getQueue().clear();
     }
 
     public static void waitForSounds() {

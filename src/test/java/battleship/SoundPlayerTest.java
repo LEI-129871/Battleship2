@@ -14,6 +14,7 @@ public class SoundPlayerTest {
     @BeforeEach
     void setUp() {
         soundPlayer = new SoundPlayer();
+        SoundPlayer.clearQueue();
     }
 
     @AfterEach
