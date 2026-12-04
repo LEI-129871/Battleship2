@@ -246,4 +246,24 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<reporting>
+		<outputDirectory>${project.basedir}/docs</outputDirectory>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-project-info-reports-plugin</artifactId>
+				<version>3.5.0</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.6.3</version>
+				<configuration>
+					<doclint>none</doclint>
+					<source>21</source>
+				</configuration>
+			</plugin>
+		</plugins>
+	</reporting>
 </project>
