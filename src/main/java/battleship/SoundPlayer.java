@@ -12,7 +12,7 @@ public class SoundPlayer {
             new ThreadPoolExecutor(
                     1, 1,
                     0L, TimeUnit.MILLISECONDS,
-                    new LinkedBlockingQueue<>()
+                    new LinkedBlockingQueue<>(100)
             );
     public static final int SHOTS_PER_VOLLEY = 3;
 
