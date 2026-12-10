@@ -51,9 +51,7 @@ A publicação no GitHub Pages é realizada num segundo job, que só é executad
 
 **Imagem publicada no Docker Hub:**
 
-<!-- TODO: Adicionar screenshot da imagem publicada no Docker Hub -->
-
-<img width="1109" alt="Imagem Docker publicada no Docker Hub" src="COLOCAR_AQUI_O_LINK_DA_IMAGEM_DO_DOCKER_HUB" />
+<img width="1229" height="774" alt="image" src="https://github.com/user-attachments/assets/835d3645-6436-43cc-8628-29c1ca51a649" />
 
 #### Análise de segurança
 
