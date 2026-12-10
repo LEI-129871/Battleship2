@@ -22,6 +22,54 @@
 ## 🎯 Project Overview
 This project serves as a template and reference for students learning **Object-Oriented Programming (OOP)** and **Software Quality**. It simulates a battleship environment where players must strategically place ships and sink the enemy fleet.
 
+### Lab 6 [Docker]
+
+#### CI/CD Pipeline
+
+Foi desenvolvido um workflow em GitHub Actions (`.github/workflows/completeWorkflow.yaml`) para automatizar o processo de integração e entrega contínua (CI/CD). O workflow é executado automaticamente quando existe um `push` para as branches configuradas, podendo também ser iniciado manualmente.
+
+O pipeline realiza as seguintes etapas:
+
+1. **Checkout:** Obtém o código-fonte do repositório.
+2. **Configuração do ambiente:** Instala o Java 21 e configura a cache do Maven.
+3. **Verificação de dependências:** Executa `mvn dependency:tree`.
+4. **Compilação:** Executa `mvn clean compile`.
+5. **Testes:** Executa os testes unitários através de `mvn test`.
+6. **Análise SonarQube:** Envia o projeto para o SonarQube Cloud e verifica o Quality Gate.
+7. **Docker:** Constrói a imagem Docker e publica-a no Docker Hub, utilizando as tags `latest` e o SHA do commit.
+8. **Documentação:** Gera a documentação através do Maven e publica-a no GitHub Pages.
+
+A publicação no GitHub Pages é realizada num segundo job, que só é executado após a conclusão bem-sucedida do primeiro.
+
+**Execução bem-sucedida do workflow:**
+
+<img width="654" height="260" alt="Execução bem-sucedida do workflow" src="https://github.com/user-attachments/assets/cade8080-b85a-4321-9b7d-176e6ec72c33" />
+
+**Ciclo e etapas do workflow:**
+
+<img width="336" height="818" alt="Etapas do workflow" src="https://github.com/user-attachments/assets/bb8dee0d-cfe8-4ec8-a60b-62460622c9f9" />
+
+**Imagem publicada no Docker Hub:**
+
+<!-- TODO: Adicionar screenshot da imagem publicada no Docker Hub -->
+
+<img width="1109" alt="Imagem Docker publicada no Docker Hub" src="COLOCAR_AQUI_O_LINK_DA_IMAGEM_DO_DOCKER_HUB" />
+
+#### Análise de segurança
+
+Foram também ativadas as ferramentas **Dependabot** e **Code Scanning** do GitHub.
+
+- **Dependabot:** Não foram identificadas vulnerabilidades nas dependências do projeto.
+- **Code Scanning:** Foram identificados vários alertas de segurança e qualidade do código. Os alertas associados a código fornecido inicialmente no projeto foram analisados, mas não foram alterados por não corresponderem a código desenvolvido pelo grupo.
+- **Correção por 129869:** Foi implementada uma solução na classe `SoundPlayer`, limitando o tamanho da fila de tarefas de reprodução de áudio. Esta alteração evita o crescimento ilimitado da fila e o consequente consumo excessivo de memória.
+
+#### SonarQube Cloud
+
+O projeto foi integrado com o SonarQube Cloud, permitindo analisar automaticamente a qualidade do código durante o pipeline. A análise inclui métricas relacionadas com segurança, fiabilidade, manutenção e cobertura de testes.
+
+<img width="1109" height="246" alt="Resultados da análise SonarQube" src="https://github.com/user-attachments/assets/4a578913-78e5-4c30-acf2-be2cba0d0ca0" />
+
+
 ### 🎮 The Rules
 The game is played on a grid (typically 10x10). The coordinate system is defined as:
 
